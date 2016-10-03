@@ -15,7 +15,7 @@ class ApplicationController < ActionController::Base
   def store_referer
   	http_referer = request.env['HTTP_REFERER']
   	internal = /^(https?:\/\/)?(www.)?YOUR_DOMAIN.com.*/.match(http_referer)
-  	if !internal #ingnore internal refers
+  	if !internal #ignore internal referers
 		session[:referer] = http_referer || 'none'
 	elsif session[:referer].nil?
 		session[:referer] = http_referer || 'none'
