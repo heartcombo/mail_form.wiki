@@ -27,6 +27,16 @@ class ContactsController < ApplicationController
 end
 ```
 
+If you are using strong parameters or Rails 4+ then you will need to include 
+
+```
+def contact_params
+  params.require(:contact).permit(:name, :email, :message, :captcha)
+end
+```
+
+and edit `@contact = Contact.new(contact_params)` within the `create` action. 
+
 Next we will need a model: **“app/models/contact.rb”** Inside the model it should look something like this:
 
 ```ruby
